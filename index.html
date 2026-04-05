@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduBoard • Unikal Dars Jadvallari</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@300;400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: #f0f3fa;
+      min-height: 100vh;
+    }
+
+    /* Modern Background */
+    .bg-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(214, 231, 255, 0.8) 0%, transparent 30%),
+        radial-gradient(circle at 90% 50%, rgba(157, 180, 255, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 30% 80%, rgba(201, 214, 255, 0.7) 0%, transparent 35%),
+        linear-gradient(135deg, #f6f9fc 0%, #e9eefa 100%);
+      z-index: -2;
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(69, 104, 220, 0.1);
+      border-radius: 50%;
+      animation: float-particle 20s infinite;
+    }
+
+    @keyframes float-particle {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(100px, 50px) rotate(90deg); }
+      50% { transform: translate(50px, 150px) rotate(180deg); }
+      75% { transform: translate(-50px, 100px) rotate(270deg); }
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 40px;
+      position: relative;
+    }
+
+    /* Premium Header */
+    header {
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #4568dc, #b06ab3);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      transform: rotate(-5deg);
+      box-shadow: 0 15px 30px -10px #4568dc;
+    }
+
+    .brand-text h1 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1a2639, #2d3b5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .stats-panel {
+      display: flex;
+      gap: 30px;
+    }
+
+    .stat-block {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4568dc;
+      font-family: 'Clash Display', sans-serif;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Auth Card - Premium Style */
+    .auth-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .premium-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      border-radius: 60px;
+      padding: 3.5rem;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 
+        0 50px 70px -30px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-pattern {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, #4568dc10, #b06ab310);
+      border-radius: 50%;
+      transform: translate(50px, -50px);
+    }
+
+    .card-pattern::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -50px;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg, #b06ab310, #4568dc10);
+      border-radius: 50%;
+    }
+
+    .auth-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+      position: relative;
+      background: linear-gradient(135deg, #1a2639, #4568dc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .input-block {
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .input-block label {
+      display: block;
+      margin-bottom: 0.8rem;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.2px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #4568dc;
+      font-size: 1.2rem;
+      z-index: 1;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+      width: 100%;
+      padding: 1.3rem 1.3rem 1.3rem 3.2rem;
+      background: #f1f5f9;
+      border: 2px solid transparent;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-family: 'Satoshi', sans-serif;
+      color: #1a2639;
+      transition: all 0.4s ease;
+    }
+
+    .input-wrapper input:focus,
+    .input-wrapper select:focus {
+      outline: none;
+      border-color: #4568dc;
+      background: white;
+      box-shadow: 0 15px 30px -15px #4568dc;
+    }
+
+    .premium-btn {
+      width: 100%;
+      padding: 1.4rem;
+      background: linear-gradient(135deg, #4568dc, #b06ab3);
+      border: none;
+      border-radius: 40px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-family: 'Clash Display', sans-serif;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      margin-top: 1.5rem;
+      box-shadow: 0 20px 30px -15px #4568dc;
+    }
+
+    .premium-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .premium-btn:hover::before {
+      left: 100%;
+    }
+
+    .premium-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 30px 40px -15px #4568dc;
+    }
+
+    .switch-action {
+      background: none;
+      border: none;
+      color: #4568dc;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+    }
+
+    .dash-header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .user-panel {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .user-avatar-large {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #4568dc, #b06ab3);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+      transform: rotate(-5deg);
+      box-shadow: 0 20px 30px -10px #4568dc;
+    }
+
+    .user-details h2 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1a2639;
+      margin-bottom: 0.3rem;
+    }
+
+    .class-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #4568dc20, #b06ab320);
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      color: #4568dc;
+      font-weight: 600;
+      border: 1px solid rgba(69, 104, 220, 0.2);
+    }
+
+    .logout-premium {
+      background: white;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 40px;
+      color: #dc2626;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+    }
+
+    .logout-premium:hover {
+      background: #dc2626;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -10px #dc2626;
+    }
+
+    /* Unique Timetable Grid */
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 2rem;
+    }
+
+    .day-card-unique {
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.2);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      animation: cardRise 0.8s forwards;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes cardRise {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .day-card-unique:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 40px 60px -20px #4568dc;
+    }
+
+    .day-header-unique {
+      padding: 2rem;
+      background: linear-gradient(135deg, #4568dc, #b06ab3);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-header-unique::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .day-name {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      position: relative;
+    }
+
+    .lesson-count {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    .lessons-list {
+      padding: 1.8rem;
+    }
+
+    .lesson-item-unique {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 25px;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .lesson-item-unique:hover {
+      background: white;
+      border-color: #4568dc;
+      transform: translateX(8px) scale(1.02);
+      box-shadow: 0 10px 20px -10px #4568dc;
+    }
+
+    .lesson-badge {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #4568dc20, #b06ab320);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4568dc;
+      font-weight: 700;
+    }
+
+    .lesson-info {
+      flex: 1;
+    }
+
+    .lesson-title {
+      font-weight: 600;
+      color: #1a2639;
+      margin-bottom: 0.2rem;
+    }
+
+    .lesson-meta {
+      display: flex;
+      gap: 15px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .lesson-meta i {
+      color: #4568dc;
+      margin-right: 4px;
+    }
+
+    .message-premium {
+      background: white;
+      border-radius: 30px;
+      padding: 1.2rem 2rem;
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: messageSlide 0.5s ease;
+      border-left: 6px solid;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes messageSlide {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+      .brand-text h1 { font-size: 1.8rem; }
+      .premium-card { padding: 2rem; }
+      .timetable-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="particles">
+    <div class="particle" style="width: 300px; height: 300px; top: 10%; left: 5%;"></div>
+    <div class="particle" style="width: 200px; height: 200px; bottom: 15%; right: 10%; animation-duration: 25s;"></div>
+    <div class="particle" style="width: 150px; height: 150px; top: 30%; right: 20%; animation-duration: 18s;"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="brand-text">
+            <h1>EduBoard</h1>
+            <p>Unikal dars jadvallari</p>
+          </div>
+        </div>
+        <div class="stats-panel">
+          <div class="stat-block">
+            <div class="stat-num">33</div>
+            <div class="stat-label">Sinflar</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Kunlar</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">30</div>
+            <div class="stat-label">Darslar</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Auth Section -->
+    <div id="auth" class="auth-section">
+      <div class="premium-card">
+        <div class="card-pattern"></div>
+        
+        <div class="auth-title" id="title">
+          <i class="fas fa-lock me-2"></i> Kirish
+        </div>
+        
+        <div id="msg" class="message-premium" style="display:none;">
+          <i class="fas"></i>
+          <span></span>
+        </div>
+
+        <div class="input-block">
+          <label>Foydalanuvchi nomi</label>
+          <div class="input-wrapper">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" placeholder="@username" autocomplete="off"/>
+          </div>
+        </div>
+
+        <div class="input-block" id="passGrp">
+          <label>Parol</label>
+          <div class="input-wrapper">
+            <i class="fas fa-key"></i>
+            <input type="password" id="password" placeholder="Kamida 4 ta belgi bolishi kerak"/>
+          </div>
+        </div>
+
+        <div class="input-block" id="classGrp" style="display:none;">
+          <label>Sinfingiz</label>
+          <div class="input-wrapper">
+            <i class="fas fa-graduation-cap"></i>
+            <select id="classSelect">
+              <option value="">Sinfni tanlang</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="premium-btn" id="mainBtn">
+          <i class="fas fa-sign-in-alt me-2"></i> Kirish
+        </button>
+        
+        <button class="switch-action" id="switch">
+          <i class="fas fa-user-plus"></i>
+          Ro'yxatdan o'tish
+        </button>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dash" class="dashboard">
+      <div class="dash-header">
+        <div class="user-panel">
+          <div class="user-avatar-large">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="user-details">
+            <h2><span id="currUser"></span></h2>
+            <div class="class-chip">
+              <i class="fas fa-school"></i>
+              <span id="currClass"></span> sinf
+            </div>
+          </div>
+        </div>
+        <button class="logout-premium" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          Chiqish
+        </button>
+      </div>
+
+      <div class="timetable-grid" id="grid"></div>
+    </div>
+  </div>
+
+  <script>
+    // Barcha sinflar ro'yxati
+    const SINFLAR = [];
+    for(let i = 1; i <= 11; i++) {
+      ['A', 'B', 'D', ].forEach(h => SINFLAR.push(i + h));
+    }
+
+    // Dars nomlari va o'qituvchilar
+    const fanlar = [
+      "Matematika", "Fizika", "Kimyo", "Biologiya", "Tarix", "Geografiya",
+      "Ingliz tili", "Ona tili", "Adabiyot", "Rus tili", "Informatika",
+      "Jismoniy tarbiya", "Musiqa", "chizmachilik", "Texnologiya",
+      "Iqtisodiyot", "Huquq", 
+    ];
+
+    const oqituvchilar = [
+      "Sunbul", "Iqboloy", "Iroda", "Dilafuroz", "Munira", "Abdulla",
+      "Iqbol", "Nigora", "Gulrux", "Dilmira", "Dilnoza", "Temur",
+      "Daston", "Dilnoza", "Dildora", "Malika", "", "Dilnoza"
+    ];
+
+    // Kunlar
+    const kunlar = ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
+
+    // HAR BIR SINF UCHUN UNIKAL DARS JADVALI YARATISH
+    function generateUniqueTimetableForClass(className) {
+      const timetable = {};
+      
+      // Sinf nomidan kelib chiqib seed yaratish (har xil sinflar uchun har xil jadval)
+      const seed = className.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      
+      kunlar.forEach((kun, kunIndex) => {
+        const kunDarslari = [];
+        const darsSoni = 6 + (seed % 2); // Ba'zi sinflarda 6, ba'zilarda 7 dars
+        
+        for(let i = 0; i < darsSoni; i++) {
+          // Har bir sinf, har bir kun, har bir dars uchun unikal kombinatsiya
+          const fanIndex = (seed + kunIndex * 7 + i * 13) % fanlar.length;
+          const oqituvchiIndex = (seed + kunIndex * 5 + i * 17) % oqituvchilar.length;
+          const xona = 100 + ((seed + kunIndex + i) % 50);
+          
+          // Dars turi (oddiy, laboratoriya, amaliy)
+          const darsTurlari = ["", " (lab)", " (amaliy)", ];
+          const turIndex = (seed + kunIndex + i) % darsTurlari.length;
+          
+          kunDarslari.push({
+            nom: fanlar[fanIndex] + darsTurlari[turIndex],
+            oqituvchi: oqituvchilar[oqituvchiIndex],
+        
+            boshlanish: 8 + i
+          });
+        }
+        
+        timetable[kun] = kunDarslari;
+      });
+      
+      return timetable;
+    }
+
+    // Barcha sinflar uchun jadvallarni yaratish
+    const ALL_TIMETABLES = {};
+    SINFLAR.forEach(sinf => {
+      ALL_TIMETABLES[sinf] = generateUniqueTimetableForClass(sinf);
+    });
+
+    // LocalStorage
+    const STORAGE_USERS = "premium_users";
+    const STORAGE_CURR = "premium_current";
+
+    let users = JSON.parse(localStorage.getItem(STORAGE_USERS)) || {};
+
+    const auth = document.getElementById("auth");
+    const dash = document.getElementById("dash");
+    const title = document.getElementById("title");
+    const mainBtn = document.getElementById("mainBtn");
+    const switchBtn = document.getElementById("switch");
+    const msg = document.getElementById("msg");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const clsSel = document.getElementById("classSelect");
+    const clsGrp = document.getElementById("classGrp");
+    const passGrp = document.getElementById("passGrp");
+
+    let regMode = false;
+
+    function showMsg(text, type = "error") {
+      const msgSpan = msg.querySelector('span');
+      const msgIcon = msg.querySelector('i');
+      
+      msgSpan.textContent = text;
+      msgIcon.className = type === "success" ? "fas fa-check-circle" : "fas fa-exclamation-circle";
+      msg.className = "message-premium " + type;
+      msg.style.display = "flex";
+      
+      setTimeout(() => msg.style.display = "none", 4000);
+    }
+
+    function fillSinflar() {
+      SINFLAR.forEach(s => {
+        let opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s + " sinf";
+        clsSel.appendChild(opt);
+      });
+    }
+
+    function toggleReg() {
+      regMode = !regMode;
+      
+      if (regMode) {
+        title.innerHTML = '<i class="fas fa-user-plus me-2"></i> Ro\'yxatdan o\'tish';
+        mainBtn.innerHTML = '<i class="fas fa-user-plus me-2"></i> Ro\'yxatdan o\'tish';
+        switchBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Kirish';
+      } else {
+        title.innerHTML = '<i class="fas fa-lock me-2"></i> Kirish';
+        mainBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Kirish';
+        switchBtn.innerHTML = '<i class="fas fa-user-plus me-2"></i> Ro\'yxatdan o\'tish';
+      }
+      
+      clsGrp.style.display = regMode ? "block" : "none";
+      username.value = password.value = "";
+      if (clsSel) clsSel.value = "";
+    }
+
+    function action() {
+      const u = username.value.trim();
+      const p = password.value.trim();
+      const c = clsSel.value;
+
+      if (!u) {
+        showMsg("Foydalanuvchi nomini kiriting");
+        return;
+      }
+
+      if (regMode) {
+        if (p.length < 4) {
+          showMsg("Parol kamida 4 belgi bo'lishi kerak");
+          return;
+        }
+        if (!c) {
+          showMsg("Sinfingizni tanlang");
+          return;
+        }
+        if (users[u]) {
+          showMsg("Bu username allaqachon mavjud");
+          return;
+        }
+
+        users[u] = { p, c };
+        localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        showMsg("Muvaffaqiyatli ro'yxatdan o'tdingiz!", "success");
+        toggleReg();
+      } else {
+        if (!users[u] || users[u].p !== p) {
+          showMsg("Username yoki parol noto'g'ri");
+          return;
+        }
+        localStorage.setItem(STORAGE_CURR, u);
+        showDash(u);
+      }
+    }
+
+    function showDash(user) {
+      const data = users[user];
+      const userClass = data.c;
+      
+      document.getElementById("currUser").textContent = user;
+      document.getElementById("currClass").textContent = userClass;
+
+      // Sinfga mos jadvalni olish
+      const classTimetable = ALL_TIMETABLES[userClass] || generateUniqueTimetableForClass(userClass);
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      kunlar.forEach((kun, index) => {
+        const lessons = classTimetable[kun] || [];
+        let card = document.createElement("div");
+        card.className = "day-card-unique";
+        card.style.animationDelay = `${index * 0.1}s`;
+        
+        let lessonsHtml = '';
+        lessons.forEach((lesson, i) => {
+          lessonsHtml += `
+            <div class="lesson-item-unique">
+              <div class="lesson-badge">${i + 1}</div>
+              <div class="lesson-info">
+                <div class="lesson-title">${lesson.nom}</div>
+                <div class="lesson-meta">
+                  <span><i class="fas fa-user"></i> ${lesson.oqituvchi}</span>
+                  
+                  <span><i class="fas fa-clock"></i> ${lesson.boshlanish}:00</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="day-header-unique">
+            <div class="day-name">${kun}</div>
+            <div class="lesson-count">${lessons.length} ta dars</div>
+          </div>
+          <div class="lessons-list">
+            ${lessonsHtml}
+          </div>
+        `;
+        
+        grid.appendChild(card);
+      });
+
+      auth.style.display = "none";
+      dash.style.display = "block";
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_CURR);
+      auth.style.display = "flex";
+      dash.style.display = "none";
+      if (regMode) toggleReg();
+    }
+
+    mainBtn.onclick = action;
+    switchBtn.onclick = toggleReg;
+
+    fillSinflar();
+
+    const saved = localStorage.getItem(STORAGE_CURR);
+    if (saved && users[saved]) {
+      showDash(saved);
+    } else {
+      auth.style.display = "flex";
+      dash.style.display = "none";
+    }
+  </script>
+</body>
+</html>
